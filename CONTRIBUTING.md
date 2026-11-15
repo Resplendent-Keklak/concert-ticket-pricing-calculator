@@ -59,25 +59,18 @@ One can also use prefixes as modifiers to other prefixes _if and only if they ma
 
 ## Pull Requests
 - Make sure the integration passes linting, testing before review.
-- Fill out the [pull request (PR) template](contributing-templates/PR_TEMPLATE.md).
+- Fill out the [pull request (PR) template](docs/PULL_REQUEST_TEMPLATE.md).
 - The review of one of the lead contributors is required before merge; when approved, squash-merge.
-<!-- TO-DO: PR template -->
 
 ## Reporting Bugs
-Use the [bug report issue template](contributing-templates/BUG_ISSUE_TEMPLATE.md) when writing about your issue.
-<!-- Could include
-- Operating system and version
-- Python version
-- Full traceback
-- Reproduction
--->
-If you take issue with documentation, open an issue with the [documentation issue template](contributing-templates/DOCS_ISSUE_TEMPLATE.md). Keep in mind that the lead contributors are unable to offer bug bounties.
+Use the [bug report issue template](ISSUE_TEMPLATE/bug_report.md) when writing about your issue.
+If you take issue with documentation, open an issue with the [documentation issue template](ISSUE_TEMPLATE/documentation.md). Keep in mind that the lead contributors are unable to offer bug bounties.
 <!-- TO-DO: write the bug and docs issue templates -->
 
 ## Reporting Security Issues
 Email one of the lead contributors using the emails attached to their profiles. Do not open an issue publicly. Lead contributors will not issue security bounties.
 
 ## Need Help?
-First, try pinging one of the lead contributors on the issue. If they are unavailable, open a discussion. If they orphaned the package or are not responding at all, open an issue using the [support template](contributing-templates/SUPPORT_TEMPLATE.md) so it becomes a true issue.
+First, try pinging one of the lead contributors on the issue. If they are unavailable, open a discussion (make a new post) and apply the `Question` preset label.
 
 If the question is specifically due to documentation, or if you take issue with the documentation, use the aforementioned documentation issue template.
