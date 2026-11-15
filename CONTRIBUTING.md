@@ -25,7 +25,7 @@ pip install -e ".[dev]"
 - Naming: PEP 8 for everything (functions, variables, classes, constants, private, and name-mangled)
 - Docstrings: __undecided__
 - Type hints should always exist in public functions
-<!-- TO-DO: decide -->
+<!-- TO-DO: decide in Discussions -->
 
 ## Running Tests
 ```bash
@@ -65,7 +65,6 @@ One can also use prefixes as modifiers to other prefixes _if and only if they ma
 ## Reporting Bugs
 Use the [bug report issue template](ISSUE_TEMPLATE/bug_report.md) when writing about your issue.
 If you take issue with documentation, open an issue with the [documentation issue template](ISSUE_TEMPLATE/documentation.md). Keep in mind that the lead contributors are unable to offer bug bounties.
-<!-- TO-DO: write the bug and docs issue templates -->
 
 ## Reporting Security Issues
 Email one of the lead contributors using the emails attached to their profiles. Do not open an issue publicly. Lead contributors will not issue security bounties.
