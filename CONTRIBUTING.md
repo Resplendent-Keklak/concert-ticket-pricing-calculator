@@ -14,14 +14,15 @@ cd https://github.com/Resplendent-Keklak/concert-ticket-pricing-calculator
 python -m venv .venv && source .venv/bin/activate # If on Windows, .venv\Scripts\activate
 pip install -e ".[dev]"
 ```
-<!-- TO-DO: make pyproject.toml or setup.py so the ".[dev]" works in the last line -->
+<!-- TO-DO: fix pyproject.toml so the ".[dev]" works in the last line -->
 # Making Changes
 - ___ALWAYS___ make a new branch from `main`; never commit directly to `main`: `git checkout -b your-new-branch-name`
 - Please only make one major change per pull request.
 - Add and update tests with every change if not a trivial fix.
 
 ## Code Style
-- Python: __undecided__
+- Python: we will likely use PEP 8, but we are currently __undecided__
+- Naming: PEP 8 for everything (functions, variables, classes, constants, private, and name-mangled)
 - Docstrings: __undecided__
 - Type hints should always exist in public functions
 <!-- TO-DO: decide -->
