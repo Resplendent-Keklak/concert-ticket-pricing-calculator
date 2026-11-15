@@ -80,7 +80,7 @@ _To be written as we encounter more issues._
 ## Contributing
 Contributors shall refer to the mandatory [Contributing Guidelines](CONTRIBUTING.md).
 
-### Original Contributors
+### Lead Contributors
 
 | Name                                                        | Role               |
 |:-----------------------------------------------------------:|:------------------:|
