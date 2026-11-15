@@ -102,7 +102,7 @@ As required by the New Jersey Institute of Technology CS100: Roadmap to Computin
 | Claude Chat | Anthropic | General project assistance not involving programming | Zeynep Menguverdi |
 | ChatGPT (exact model unspecified) | OpenAI | Project scope checking, program debugging | Stephanie Mendez |
 
-<!-- TO DO: finish the table here and add names of users -->
+<!-- TO-DO: finish the table here and add names of users -->
 
 Contributors are required to include their usage of generative AI as stated in our [Contributing Guidelines](CONTRIBUTING.md).
 
