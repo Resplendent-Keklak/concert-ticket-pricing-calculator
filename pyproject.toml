@@ -1,0 +1,20 @@
+[project]
+name = "concert-ticket-pricing-calculator"
+version = "1.0.0"
+description = "A comprehensive CLI-only concert venue management simulator that calculates ideal prices for each seat per concert based on internal concert venue documents. It also has the capacity to manage pricing suggestion differences with performers locked to certain pricing contractors."
+# dependencies = ["click>=8.0"] # each element is "package>=floor_version"
+# requires-python = ">=3." # ">=version_floor"
+
+[project.optional]
+dev = ["pytest", "ruff", "black"] # swap styles as needed
+# docs = [] # docstring style goes here
+
+# [project.scripts] # console entry points
+# concert-ticket-pricing-calculator = "concert-ticket-pricing-calculator.cli:main"
+
+# [project.urls]
+# Homepage = "https://..." # fix this
+
+# [build-system]
+# requires = [] # example: ["setuptools>=6.8", "wheel"]
+# requires-backend = "setuptools.build_meta"
