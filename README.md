@@ -1,23 +1,23 @@
-<!-- TO DO: we need to add [shields](shields.io) here
+<!-- TO-DO: we need to add [shields](shields.io) here
 [![Build status]()]() [![Release status]()]() [![License]()]() [![Coverage status]()]()
 -->
 
 # Concert Ticket Pricing Calculator (CTPC)
 
-<!-- TO DO: add a preview GIF here; it should be about 3 seconds long and show how the code operates -->
+<!-- TO-DO: add a preview GIF here; it should be about 3 seconds long and show how the code operates -->
 
 ## Overview
 CTPC is a command line interface (CLI)-only concert venue management simulator that calculates ideal prices for each seat per concert based on internal concert venue documents. It also has the capacity to manage pricing suggestion differences with performers locked to certain pricing contractors.
 
 ## Features
-<!-- TO DO: provide more details here -->
+<!-- TO-DO: provide more details here -->
 
 ## Prerequisites
 - Python _floor_+ (check with `python --version`; _not_ declared in `pyproject.toml`; tested on _range here_)
 - Windows 11, Linux (glibc _version_+; tested on Fedora 44+), macOS _version_
 - Git (check with `git --version`; for cloning / `pip install git+...`)
 - C compiler if you install from source _(add details)_
-<!-- TO DO: fix italicized contents and provide details here; make pyproject.toml -->
+<!-- TO-DO: fix italicized contents and provide details here; make pyproject.toml -->
 
 ## Setup
 We do not offer Makefiles, build scripts, or compiled extensions at this time. Once we have a Releases page, you can go there for further installation instructions beyond this readme.
@@ -51,7 +51,7 @@ cd concert-ticket-pricing-calculator
 ```
 ## Configuration
 At this time, there are no options for configuration.
-<!-- TO DO: provide details here -->
+<!-- TO-DO: provide details here -->
 
 ## Running CTPC
 First, verify the version of CPTC:
@@ -63,24 +63,22 @@ concert-ticket-pricing-calculator --help
 ```
 ### Quick Example
 _To be written._
-<!-- TO DO: provide details here -->
+<!-- TO-DO: provide details here -->
 
 ### Common Usage
 _To be written._
-<!-- TO DO: provide details here -->
+<!-- TO-DO: provide details here -->
 
 ### Using Your Own Data
 CSV, TSV, XLSX, and TXT should be UTF-8 encoded with headers exactly as described in the example.
-<!-- TO DO: provide details here -->
+<!-- TO-DO: provide details here -->
 
 ## Troubleshooting
 _To be written as we encounter more issues._
-<!-- TO DO: provide details here -->
+<!-- TO-DO: provide details here -->
 
 ## Contributing
 Contributors shall refer to the mandatory [Contributing Guidelines](CONTRIBUTING.md).
-
-<!-- TO DO: Make Contributing Guidelines -->
 
 ### Original Contributors
 
@@ -92,7 +90,7 @@ Contributors shall refer to the mandatory [Contributing Guidelines](CONTRIBUTING
 
 ### Additional Assistance
 None at this time.
-<!-- TO DO: add names linked with GitHub usernames of people who contributed -->
+<!-- TO-DO: add names linked with GitHub usernames of people who contributed -->
 
 ## AI Statement
 As required by the New Jersey Institute of Technology CS100: Roadmap to Computing course, generative artificial intelligence (AI) must be involved in some way in all roadmap projects; CTPC is one of these roadmap projects. So far, the following contributors and models had an impact on the project:
