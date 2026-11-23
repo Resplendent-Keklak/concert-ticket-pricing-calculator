@@ -1,0 +1,29 @@
+def user_menu(username):
+    print('================================')
+    print('Ticket Price Calculator')
+    print('================================')
+    print(f'Hello, {username}!\n')
+    print('\t1. Calculate Ticket Prices')
+    print('\t2. Manage Documents')
+    print('\t3. Negotiate Ticket Prices')
+    print('\t4. View Venues & Events')
+    print('\t5. Logout\n')
+  
+  user_choice = int(input('\tSelect an option 1-5: '))
+  while user_choice != 5:
+    if user_choice == 1:
+      ticket_price_calculator()
+    elif user_choice == 2:
+      manage_documents()
+    elif user_choice == 3:
+      haggle()
+    elif user_choice == 4:
+      view_events()
+    elif user_choice == 5:
+      print('Logging out...')
+      break
+    if user_choice < 1 or user_choice > 5:
+      print('Invalid entry. Please enter a number from 1-5.')
+      user_choice = int(input('\tSelect an option 1-5: '))
+      
+user_menu(username)
