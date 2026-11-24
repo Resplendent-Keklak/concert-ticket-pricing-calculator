@@ -1,6 +1,5 @@
-#UNFINISHED CODE
-
 import pandas as pd
+
 def view_events():
   df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_name=["Venue Description", "Event Schedule"])
   print('================================')
