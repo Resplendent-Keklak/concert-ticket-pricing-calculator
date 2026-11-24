@@ -1,0 +1,30 @@
+#UNFINISHED
+
+def manage_documents(username):
+  print('================================')
+  print('Ticket Price Calculator')
+  print('================================')
+  print(f'Hello, {username}!\n')
+  print('\t1. View Documents')
+  print('\t2. Add Documents')
+  print('\t3. Edit Documents')
+  print('\t4. Delete Documents')
+  print('\t5. Return to main menu\n')
+  
+  user_choice = int(input('\tSelect an option 1-5: '))
+  while user_choice != 5:
+    if
+      #code
+    if user_choice == 2:
+      #code
+    elif user_choice == 3:
+      #code
+    elif user_choice == 4:
+      #code
+    elif user_choice == 5:
+      break
+    if user_choice < 1 or user_choice > 5:
+      print('Invalid entry. Please enter a number from 1-5.')
+      user_choice = int(input('\tSelect an option 1-5: '))
+
+manage_documents(username)
