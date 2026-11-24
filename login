@@ -26,6 +26,6 @@ def login():
         print(f'Attempts left: {3 - login_attempts}')
         if login_attempts == 3:
           print('Too many failed attempts. \n Returning to main menu...')
-          main_menu()
+          return
 
 login()
