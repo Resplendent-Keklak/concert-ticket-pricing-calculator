@@ -1,0 +1,19 @@
+def sign_up():
+    print('================================')
+    print('Create an Account (type q to exit)')
+    print('================================\n')
+    while True:
+      username = input('Enter a new username: ')
+      if username == 'q':
+        return
+      if username not in credential_dict:
+        print('Username available.')
+        password = input('Enter new password: ')
+        credential_dict[username] = password
+        print('Account created successfully.')
+        user_menu(username)
+        return
+      elif username in credential_dict:
+        print('Username taken. Try a different username')
+        
+sign_up()
