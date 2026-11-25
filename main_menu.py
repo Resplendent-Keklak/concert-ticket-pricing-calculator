@@ -9,8 +9,8 @@ def main_menu():
     print('\t4. Change Password')
     print('\t5. Exit\n')
   
-  user_choice = int(input('\tSelect an option 1-5: '))
   while user_choice != 5:
+    user_choice = int(input('\tSelect an option 1-5: '))
     if user_choice == 1:
       login()
     if user_choice == 2:
