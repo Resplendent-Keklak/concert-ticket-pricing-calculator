@@ -1,0 +1,46 @@
+def view_documents(username):
+df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_name=["Venue Description", " Seat Sheet","Event Schedule", "Performer Database", "Event Cash Flow", "Pricing Contractor Fees", "Credit Card Fees"])
+  print('================================')
+  print('Ticket Price Calculator')
+  print('================================')
+  print(f'Hello, {username}!\n')
+  print('View Documents')
+  print('\t1. Venue Description')
+  print('\t2. Seat Sheet')
+  print('\t3. Event Schedule')
+  print('\t4. Performer Database')
+  print('\t5. Event Cash Flow\n')
+  print('\t6. Pricing Contractor Fees')
+  print('\t7. Credit Card Fees')
+  print('\t8. Return to Document Management\n')
+  
+  user_choice = int(input('\tSelect an option 1-8: '))
+  while user_choice != 8:
+    if user user_choice == 1
+      print('Venue Description:')
+      print(["Venue Description"])
+    elif user_choice == 2:
+      print('Seat Sheet:')
+      print(["Seat Sheet"])
+    elif user_choice == 3:
+      print('Event Schedule:')
+      print(["Event Schedule"])  
+    elif user_choice == 4:
+      print('Performer Database:')
+      print(["Performer Database"])
+    elif user_choice == 5:
+      print('Event Cash Flow:')
+      print(["Event Cash Flow"])
+    elif user_choice == 6:
+      print('Pricing Contractor Fees:')
+      print(["Pricing Contractor Fees"])
+    elif user_choice == 7:
+      print('Credit Card Fees')
+      print(["Credit Card Fees"])
+    elif user_choice == 8:
+      return
+    if user_choice < 1 or user_choice > 8:
+      print('Invalid entry. Please enter a number from 1-8.')
+      user_choice = int(input('\tSelect an option 1-8: '))
+
+manage_documents(username)
