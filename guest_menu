@@ -4,7 +4,7 @@ def guest_menu():
     print('================================')
     print(f'Hello, guest!\n')
     print('\t1. Calculate Ticket Prices')
-    print('\t2. View Sample Documents')
+    print('\t2. Upload & View Documents')
     print('\t3. View Venues & Events')
     print('\t4. Return to Main Menu\n')
   
@@ -13,7 +13,7 @@ def guest_menu():
     if user_choice == 1:
       ticket_price_calculator()
     elif user_choice == 2:
-      view_sample_documents()
+      guest_documents()
     elif user_choice == 3:
       view_venues()
     elif user_choice == 4:
