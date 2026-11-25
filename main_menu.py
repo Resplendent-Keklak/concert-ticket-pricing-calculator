@@ -9,19 +9,19 @@ def main_menu():
     print('\t4. Change Password')
     print('\t5. Exit\n')
   
-  while user_choice != 5:
+  while True:
     user_choice = int(input('\tSelect an option 1-5: '))
     if user_choice == 1:
       login()
-    if user_choice == 2:
+    elif user_choice == 2:
       guest()
-    if user_choice == 3:
+    elif user_choice == 3:
       sign_up()
-    if user_choice == 4:
+    elif user_choice == 4:
       change_password()
-    if user_choice == 5:
+    elif user_choice == 5:
       break
-    if user_choice < 1 or user_choice > 5:
+    elif user_choice < 1 or user_choice > 5:
       print('Invalid entry. Please enter a number from 1-5.')
       
 main_menu()
