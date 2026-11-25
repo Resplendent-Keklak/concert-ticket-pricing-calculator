@@ -15,7 +15,7 @@ def edit_documents(username):
   print('\t7. Credit Card Fees')
   print('\t8. Return to Document Management\n')
   
-  while user_choice != 8:
+  while True:
     user_choice = int(input('\tSelect a document to edit (1-8): '))
     if user_choice == 1
       print('Edit Venue Description:\n')
@@ -40,7 +40,7 @@ def edit_documents(username):
       document = "Credit Card Fees"
     elif user_choice == 8:
       return
-    if user_choice < 1 or user_choice > 8:
+    elif user_choice < 1 or user_choice > 8:
       print('Invalid entry. Please enter a number from 1-8.')
       continue
 
