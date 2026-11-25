@@ -22,7 +22,7 @@ def user_menu(username):
     elif user_choice == 5:
       print('Logging out...')
       break
-    if user_choice < 1 or user_choice > 5:
+    elif user_choice < 1 or user_choice > 5:
       print('Invalid entry. Please enter a number from 1-5.')
    
       
