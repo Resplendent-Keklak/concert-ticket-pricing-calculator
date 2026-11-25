@@ -15,7 +15,7 @@ df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_
   print('\t8. Return to Document Management\n')
   
 
-  while user_choice != 8:
+  while True:
   user_choice = int(input('\tSelect an option 1-8: '))
     if user user_choice == 1
       print('Venue Description:')
@@ -40,7 +40,7 @@ df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_
       print(["Credit Card Fees"])
     elif user_choice == 8:
       return
-    if user_choice < 1 or user_choice > 8:
+    elif user_choice < 1 or user_choice > 8:
       print('Invalid entry. Please enter a number from 1-8.')
 
 manage_documents(username)
