@@ -8,8 +8,8 @@ def guest_menu():
     print('\t3. View Venues & Events')
     print('\t4. Return to Main Menu\n')
   
-  user_choice = int(input('\tSelect an option 1-4: '))
   while user_choice != 4:
+    user_choice = int(input('\tSelect an option 1-4: '))
     if user_choice == 1:
       ticket_price_calculator()
     elif user_choice == 2:
@@ -20,6 +20,5 @@ def guest_menu():
       break
     if user_choice < 1 or user_choice > 4:
       print('Invalid entry. Please enter a number from 1-4.')
-      user_choice = int(input('\tSelect an option 1-4: '))
       
 guest_menu()
