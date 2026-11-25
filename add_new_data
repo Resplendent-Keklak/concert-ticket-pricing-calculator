@@ -1,0 +1,68 @@
+def add_new_data(username):
+  df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_name=["Venue Description", " Seat Sheet","Event Schedule", "Performer Database", "Event Cash Flow", "Pricing Contractor Fees", "Credit Card Fees"])
+  print('================================')
+  print('Ticket Price Calculator')
+  print('================================')
+  print(f'Hello, {username}!\n')
+  print('Add New Data to a Document\n')
+
+  while True:
+    user_choice = int(input('\tSelect a document to edit (1-8): '))
+    if user_choice == 1
+      print('Add new data to Venue Description:\n')
+      document = "Venue Description"
+    elif user_choice == 2:
+      print('Add new data to Seat Sheet:\n')
+      document = "Seat Sheet"
+    elif user_choice == 3:
+      print('Add new data to Event Schedule:\n')
+      document = "Event Schedule"  
+    elif user_choice == 4:
+      print('Add new data to Performer Database:\n')
+      document = "Performer Database"
+    elif user_choice == 5:
+      print('Add new data to Event Cash Flow:\n')
+      document = "Event Cash Flow"
+    elif user_choice == 6:
+      print('Add new data to Pricing Contractor Fees:\n')
+      document = "Pricing Contractor Fees"
+    elif user_choice == 7:
+      print('Add new data to Credit Card Fees:\n')
+      document = "Credit Card Fees"
+    elif user_choice == 8:
+      return
+    if user_choice < 1 or user_choice > 8:
+      print('Invalid entry. Please enter a number from 1-8.')
+      continue
+
+    new_row = {}
+    print(df[document])
+    print("")
+
+    #CODE TO SAVE HERE, USED AI TO GET FOLLOWING CODE 
+    while True:                                                           
+      column_name = input('Enter new column name: ')
+      if column_name in df[document].columns():
+        new_cell_value = input('Enter value for cell: ')
+        new_row[column_name] = new_cell_value
+      else:
+        print('Invalid column name. Please try again.')
+        continue
+
+      ask_user_again = input('Would you like to more data? (enter yes or no): ')
+      ask_user_again =  ask_user_again.lower()
+      if ask_user_again == 'no'
+        break
+    if new_row:
+      df[document] = pd.concat([df[document], pd.DataFrame([new_row])], ignore_index=True)
+
+        #CODE TO SAVE HERE
+        with pd.ExcelWriter(file_path, mode='a', engine='openpyxl', if_sheet_exists='replace') as writer:
+          df[document].to_excel(writer, sheet_name=document, index=False)
+        print('Data was added successfully')
+        return
+
+     
+      
+  add_new_data(username)
+
