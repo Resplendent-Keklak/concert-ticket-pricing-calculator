@@ -1,0 +1,68 @@
+
+def edit_documents(username):
+  df = pd.read_excel(r"path/to/your/concert_ticket_pricing_documents.xlsx", sheet_name=["Venue Description", " Seat Sheet","Event Schedule", "Performer Database", "Event Cash Flow", "Pricing Contractor Fees", "Credit Card Fees"])
+  print('================================')
+  print('Ticket Price Calculator')
+  print('================================')
+  print(f'Hello, {username}!\n')
+  print('Edit Documents')
+  print('\t1. Venue Description')
+  print('\t2. Seat Sheet')
+  print('\t3. Event Schedule')
+  print('\t4. Performer Database')
+  print('\t5. Event Cash Flow\n')
+  print('\t6. Pricing Contractor Fees')
+  print('\t7. Credit Card Fees')
+  print('\t8. Return to Document Management\n')
+  
+  while user_choice != 8:
+    user_choice = int(input('\tSelect a document to edit (1-8): '))
+    if user_choice == 1
+      print('Edit Venue Description:\n')
+      document = "Venue Description"
+    elif user_choice == 2:
+      print('Edit Seat Sheet:\n')
+      document = "Seat Sheet"
+    elif user_choice == 3:
+      print('Edit Event Schedule:\n')
+      document = "Event Schedule"  
+    elif user_choice == 4:
+      print('Edit Performer Database:\t')
+      document =  "Performer Database"
+    elif user_choice == 5:
+      print('Edit Event Cash Flow:\n')
+      document = "Event Cash Flow"
+    elif user_choice == 6:
+      print('Edit Pricing Contractor Fees:\n')
+      document = "Pricing Contractor Fees"
+    elif user_choice == 7:
+      print('Edit Credit Card Fees:\n')
+      document = "Credit Card Fees"
+    elif user_choice == 8:
+      return
+    if user_choice < 1 or user_choice > 8:
+      print('Invalid entry. Please enter a number from 1-8.')
+      continue
+
+    print(df[document])
+    print("")
+    row_num = int(input('Enter the row number you want to edit: '))
+    column_name = input('Enter write the column name you want to edit: ')
+    if row_num >= 0 and row_num < len(df[document]):
+      if column_name in df[document].columns():
+        new_cell_value = input('Enter new value for cell: ')
+        df[document].loc[row_num, column_name] = new_cell_value          #loc allows user to access excels rows/columns cells 
+        #CODE TO SAVE HERE, USED AI TO GET CODE
+        with pd.ExcelWriter(file_path, mode='a', engine='openpyxl', if_sheet_exists='replace') as writer:
+          df[document].to_excel(writer, sheet_name=document, index=False)
+        print('Document was saved successfully')
+        return
+      else:
+        print('Invalid column name. Please try again.')
+    else: 
+      print('Invalid entry. Please try again.')
+      
+  edit_documents(username)
+
+
+  
