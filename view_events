@@ -9,7 +9,7 @@ def view_events():
   print('\t1. View Events & Venues ')
   print('\t2. Return to Main Menu\n')
   
-  while user_choice != 2:
+  while True:
     user_choice = int(input('\tSelect an option 1-2: '))
     if user_choice == 1:
       print('Venues:')
