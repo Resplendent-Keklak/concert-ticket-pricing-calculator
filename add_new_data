@@ -31,7 +31,7 @@ def add_new_data(username):
       document = "Credit Card Fees"
     elif user_choice == 8:
       return
-    if user_choice < 1 or user_choice > 8:
+    elif user_choice < 1 or user_choice > 8:
       print('Invalid entry. Please enter a number from 1-8.')
       continue
 
