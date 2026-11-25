@@ -10,8 +10,8 @@ def manage_documents(username):
   print('\t4. Delete Documents')
   print('\t5. Return to Main Menu\n')
   
-  user_choice = int(input('\tSelect an option 1-5: '))
   while user_choice != 5:
+  user_choice = int(input('\tSelect an option 1-5: '))
     if user user_choice == 1
       view_documents()
     elif user_choice == 2:
@@ -24,6 +24,5 @@ def manage_documents(username):
       return
     if user_choice < 1 or user_choice > 8:
       print('Invalid entry. Please enter a number from 1-5.')
-      user_choice = int(input('\tSelect an option 1-5: '))
 
 manage_documents(username)
