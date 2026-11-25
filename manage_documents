@@ -5,7 +5,7 @@ def manage_documents(username):
   print(f'Hello, {username}!\n')
   print('Document Management')
   print('\t1. View Documents')
-  print('\t2. Add Documents')
+  print('\t2. Add New Data to a Document')
   print('\t3. Edit Documents')
   print('\t4. Delete Documents')
   print('\t5. Return to Main Menu\n')
@@ -15,7 +15,7 @@ def manage_documents(username):
     if user user_choice == 1
       view_documents()
     elif user_choice == 2:
-      add_documents()
+      add_new_data()
     elif user_choice == 3:
       edit_documents()
     elif user_choice == 4:
