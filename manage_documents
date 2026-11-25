@@ -6,12 +6,11 @@ def manage_documents(username):
   print('Document Management')
   print('\t1. View Documents')
   print('\t2. Add New Data to a Document')
-  print('\t3. Edit Documents')
-  print('\t4. Delete Documents')
-  print('\t5. Return to Main Menu\n')
+  print('\t3. Edit Document')
+  print('\t4. Return to Main Menu\n')
   
   while True:
-  user_choice = int(input('\tSelect an option 1-5: '))
+  user_choice = int(input('\tSelect an option 1-4: '))
     if user user_choice == 1
       view_documents()
     elif user_choice == 2:
@@ -19,10 +18,8 @@ def manage_documents(username):
     elif user_choice == 3:
       edit_documents()
     elif user_choice == 4:
-      delete_documents()
-    elif user_choice == 5:
       return
-    elif user_choice < 1 or user_choice > 8:
-      print('Invalid entry. Please enter a number from 1-5.')
+    elif user_choice < 1 or user_choice > 4:
+      print('Invalid entry. Please enter a number from 1-4.')
 
 manage_documents(username)
