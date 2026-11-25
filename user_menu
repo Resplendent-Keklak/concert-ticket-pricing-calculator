@@ -10,7 +10,7 @@ def user_menu(username):
     print('\t5. Logout\n')
   
   user_choice = int(input('\tSelect an option 1-5: '))
-  while user_choice != 5:
+  while True:
     if user_choice == 1:
       ticket_price_calculator()
     elif user_choice == 2:
@@ -24,6 +24,6 @@ def user_menu(username):
       break
     if user_choice < 1 or user_choice > 5:
       print('Invalid entry. Please enter a number from 1-5.')
-      user_choice = int(input('\tSelect an option 1-5: '))
+   
       
 user_menu(username)
