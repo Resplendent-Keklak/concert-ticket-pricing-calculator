@@ -1,0 +1,16 @@
+cash_flow_reason,unit_amount,expense,units_transferred,cash_flow_type
+New stage prop,1000.00,True,1.0,Durable material
+Janitor hour rate take-home pay,13.85,True,100.0,Wage
+Security contractor hourly rate,30.00,True,150.0,Contractor
+Food truck non-refundable vendor deposit,250.00,False,1.0,Vendor deposit
+Band tee sales,54.99,False,1000.0,Merchandise sales
+Fountain drink sales,1.49,False,5749.0,Consumable sales
+Credit card transaction fee,3.00,True,12043.0,Contractor
+Disposal tax,2500.00,True,1.0,State tax
+Concert permit,10000.00,True,1.0,Permitting
+Contingency insurance,25000.00,True,1.0,Overhead
+State concert tax,7500.00,True,1.0,State tax
+Federal entertainment tax credit,10000.00,False,1.0,Tax credit
+Donation from famous performer,500000.00,False,1.0,Gift
+Donation from famous performer federal tax,75000.00,True,1.0,Federal tax
+Donation from famous performer state tax,25000.00,True,1.0,State tax

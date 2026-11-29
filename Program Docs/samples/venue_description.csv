@@ -1,0 +1,3 @@
+venue_name,event_support,total_seats,floor_seats,tier_1_seats,floor_utility,tier_1_utility,floor_price,tier_1_price
+Stadium 1,"performance_concert, sport_martial_arts, sport_hockey",20,12,8,1.0,0.85,30.50,9.00
+Media Room,"performance_concert, performance_theater",2,2,0,1.0,0.90,15.00,10.00
