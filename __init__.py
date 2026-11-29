@@ -11,6 +11,13 @@ from __future__ import annotations # allegedly needs to be placed in between the
 
 __version__ = "1.0.0" # will update with every release
 __author__ = "Erica Keklak, Stephanie Mendez, and Zeynep Menguverdi"
+__license__ = "AGPL-3.0-or-later"
+
+from main import load_credentials_sheet, main # noqa: F401
+# This is to help modules get "loaded in" early on
+# The noqa: F401 is a tag that helps flake8, a type of Python linter, avoid throwing a warning for that line
+
+__all__  ["main", "load_credentials_sheet", "__version__"] # re-export so it's 
 
 # more import statements
 
