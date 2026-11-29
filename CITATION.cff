@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Concert Ticket Price Calculator"
+abstract: >-
+  A comprehensive CLI-only concert venue management simulator that calculates ideal prices for each seat per concert based on internal concert venue documents. It also has the capacity to manage pricing suggestion differences with performers locked to certain pricing contractors.
+keywords:
+  - ticket-pricing
+  - venue-management
+  - python
+  - cli
+license: AGPL-3.0-or-later
+version: "1.0.0"
+date-released: "2026-11-29"
+authors:
+  - name: Erica Keklak
+    email: ejk26@njit.edu
+  - name: Stephanie Mendez
+    email: sm3922@njit.edy
+  - name: Zeynep Menguverdi
+    email: zm275@njit.edu
+repository-code: "https://github.com/Resplendent-Keklak/concert-ticket-pricing-calculator"
