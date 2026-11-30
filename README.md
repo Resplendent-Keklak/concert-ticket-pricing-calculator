@@ -10,11 +10,14 @@
 CTPC is a command line interface (CLI)-only concert venue management simulator that calculates ideal prices for each seat per concert based on internal concert venue documents. It also has the capacity to manage pricing suggestion differences with performers locked to certain pricing contractors.
 
 ## Features
-<!-- TO-DO: provide more details here -->
+- **Accounts** — username/email and password login with a three-strike lockout (the `admin` account can never be locked), guest mode with repeated "remember to save" reminders, sign-up with policy checks (username, email, and password policies live in `policies.py`), email-verified password reset, and self-service account deletion.
+- **Document management** — upload, create, delete, rename, and edit CSV/TSV/Markdown/xlsx/txt documents in your own `users/<username>/` folder. Every edit saves automatically.
+- **Conflict checking** — a four-phase pass over your directory: unexpected rows/columns, missing information found elsewhere, arithmetic errors within a document, and arithmetic errors between documents.
+- **Pricing** — set individual seat and section prices with the formula `seat_price = base_price * (1 + pricing_contractor_fee) * (1 + interchange_fee + assessment_fee + processor_markup) * (1 - discount_rate)`, where the section base price derives from expected concert cost, seat counts, and section utilities (plus a 20% safety margin). Seats start at a default **$999,999.99** so they are unavailable until priced. A negotiation loop lets you haggle the contractor fee per seat, per section, or across the whole venue.
 
 ## Prerequisites
-- Python _floor_+ (check with `python --version`; _not_ declared in `pyproject.toml`; tested on _range here_)
-- Windows 11, Linux (glibc _version_+; tested on Fedora 44+), macOS _version_
+- Python 3.9+ (check with `python --version`; _not_ declared in `pyproject.toml`; not tested on any ranges yet)
+- Windows 11, Linux (glibc untested; tested on Fedora 44+), macOS not supported to our knowledge
 - Git (check with `git --version`; for cloning / `pip install git+...`)
 - C compiler if you install from source _(add details)_
 <!-- TO-DO: fix italicized contents and provide details here; make pyproject.toml -->
@@ -37,7 +40,9 @@ After starting the virtual environment, open your preferred terminal application
 source myenv/bin/activate
 ```
 ### Afterward
-Then either install through `pip` directly:
+Also install `openpyxl` (if you want XSLX support and do not want the program to terminate unexpectedly) and `pandas` either through `pip` or some other method.
+
+Then either install this through `pip` directly:
 ```bash
 pip install git+https://github.com/Resplendent-Keklak/concert-ticket-pricing-calculator.git
 ```
@@ -61,11 +66,11 @@ concert-ticket-pricing-calculator --version
 
 concert-ticket-pricing-calculator --help
 ```
-### Quick Example
+<!-- ### Quick Example
 _To be written._
 <!-- TO-DO: provide details here -->
 
-### Common Usage
+<!-- ### Common Usage
 _To be written._
 <!-- TO-DO: provide details here -->
 
