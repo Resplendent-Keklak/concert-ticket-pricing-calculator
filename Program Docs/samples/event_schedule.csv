@@ -1,0 +1,5 @@
+event_name,venue,event_type,floor_sections_available,performer_1,performer_2,contractor,event_start,event_end
+World Tour,Stadium 1,performance_concert,"FN,1N",Generic Pop Performer,,Ticket Disaster,2026-12-01 19:00,2026-12-01 22:00
+480th Reenactment of the Battle of Thermopylae,Stadium 1,sport_martial_arts,1N,Spartans,Persians,Golden Hour Ticketing,2026-12-10 17:00,2026-12-10 20:00
+Cubes vs Flakes,Stadium 1,sport_hockey,1N,Cubes,Flakes,Dead Nation Entertainment,2026-12-15 17:00,2026-12-15 20:00
+Autumn Gala,Media Room,performance_theater,FN,Dolly Parton,,,2026-11-30 18:00,2026-11-30 21:00
