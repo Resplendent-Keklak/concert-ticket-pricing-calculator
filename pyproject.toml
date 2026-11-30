@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "concert-ticket-pricing-calculator"
+version = "1.0.0"
+description = "A comprehensive CLI-only concert venue management simulator that calculates ideal prices for each seat per concert based on internal concert venue documents. It also has the capacity to manage pricing suggestion differences with performers locked to certain pricing contractors."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Erica Keklak", email = "ejk26@njit.edu" },
+    { name = "Stephanie Mendez", email = "sm3922@njit.edu"},
+    { name = "Zeynep Menguverdi", email = "zm275@njit.edu"}
+]
+keywords = ["ticket-pricing", "venue-management", "cli", "concerts", "pandas"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Linux and Windows 11",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "pandas>=1.3",
+    "openpyxl>=3.0",
+]
+
+
+[project.optional-dependencies]
+dev = ["flake8>=6", "black>=23", "pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Resplendent-Keklak/concert_ticket_pricing_calculator"
+Repository = "https://github.com/Resplendent-Keklak/concert_ticket_pricing_calculator"
+"Bug Tracker" = "https://github.com/Resplendent-Keklak/concert_ticket_pricing_calculator/issues"
+
+# The program is designed to run from its source folder (all modules use
+# flat sibling imports, per the project-organization doc), so the modules
+# install as top-level modules rather than inside a package namespace.
+[tool.setuptools]
+py-modules = ["main", "auth", "checks", "credentials", "documents",
+              "helpers", "menus", "policies", "pricing", "seating",
+              "session", "users", "world"]
+
+[project.scripts]
+concert-ticket-pricing-calculator = "main:main"
+
+[tool.black]
+line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# old tables
+# [project.optional]
+# dev = ["pytest", "ruff", "black"] # swap styles as needed
+# docs = [] # docstring style goes here
+
+# [project.scripts] # console entry points
+# concert-ticket-pricing-calculator = "concert-ticket-pricing-calculator.cli:main"
+
+# [project.urls]
+# Homepage = "https://..." # fix this
+
+# [build-system]
+# requires = [] # example: ["setuptools>=6.8", "wheel"]
+# requires-backend = "setuptools.build_meta"
