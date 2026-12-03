@@ -132,6 +132,17 @@ class Document(pd.DataFrame):
                     else pd.DataFrame()
         except pd.errors.EmptyDataError:
             return pd.DataFrame()
+        except (UnicodeDecodeError, OSError, ValueError,
+                zipfile.BadZipFile) as error:
+            # The four real-world ways a misnamed/binary file explodes
+            # during load: UnicodeDecodeError (binary named .csv/.txt),
+            # OSError (permissions vanished mid-read), ValueError and
+            # BadZipFile (openpyxl on a fake .xlsx). Catching them here
+            # turns a fatal traceback into a warned-but-empty document;
+            # main's loop keeps running and the user can delete the file.
+            print(f"  x Could not read {resolved} as {file_type}: {error} "
+                  "— loaded it as empty. Check the file's real format.")
+            return pd.DataFrame()
         return pd.DataFrame()
 
     def save(self, path=None):
