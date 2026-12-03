@@ -8,7 +8,6 @@ and the same failure printer (:meth:`Credential.fail_print`) apply in the
 Login Menu, the Create New Account Menu, and the admin user-management
 menus.
 """
-
 from policies import (
     ADMIN_USERNAME,
     EMAIL_ALLOWED_SPECIALS,
@@ -32,14 +31,15 @@ EMAIL_LOCAL_ALLOWED = set(
 EMAIL_LOCAL_ALLOWED |= EMAIL_ALLOWED_SPECIALS
 
 class Credential:
-    """A validated login string (username, email, or password).
+    """
+    A validated login string (username, email, or password).
 
     Attributes:
         value (str): The raw string the credential was built from.
     """
-
     def __init__(self, value):
-        """Initialize the credential.
+        """
+        Initialize the credential.
 
         Args:
             value (str): The string this credential represents.
@@ -295,4 +295,7 @@ class EmailAddress(Credential):
             self.tld = ""
 
 class Password(Credential):
-    """A user's (case sensitive) password. This class is minimal because it doesn't need anything that Credential doesn't have."""
+    """
+    A user's (case sensitive) password.
+    This class is minimal because it doesn't need anything that Credential doesn't have.
+    """
