@@ -640,7 +640,7 @@ def edit_specific_document_menu(directory, document, sheet):
                 column_arg = int(column) if column.isdigit() else column
                 current = document.get_value(row, column_arg)
             except Exception:
-                continue
+                continue # repeats the question if the suggested change in value is wrong
             value = helpers.ask(f"New value (currently {current!r}): ")
             if document.set_value(row, column_arg, value):
                 if document.save():
