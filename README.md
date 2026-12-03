@@ -27,7 +27,7 @@ We do not offer Makefiles, build scripts, or compiled extensions at this time. O
 
 We highly recommend running CTPC in an isolated Python 3 environment first. No other projects should run in this environment. Do not trust this package to run outside of a virtual environment since for some of us this is our first public-facing package.
 ```bash
-python -m venv environment-for-ctpc
+python -m venv .venv
 ```
 ### Step for Windows 11
 After starting the virtual environment, open PowerShell and run:
@@ -37,7 +37,7 @@ environment-for-ctpc\Scripts\Activate.ps1
 ### Step for Linux
 After starting the virtual environment, open your preferred terminal application and run:
 ```bash
-source myenv/bin/activate
+source .venv/bin/activate
 ```
 ### Afterward
 Also install `openpyxl` (if you want XSLX support and do not want the program to terminate unexpectedly) and `pandas` either through `pip` or some other method.
