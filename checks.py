@@ -12,7 +12,6 @@ others in the order required by the Check Document Conflicts menu:
 3. Arithmetic error within a document.
 4. Arithmetic error between documents.
 """
-
 from documents import classify
 from seating import section_code
 from world import _as_float, _clean, _column_tier
