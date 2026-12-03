@@ -113,8 +113,14 @@ def ask_int(prompt, minimum=None, maximum=None):
     Returns:
         int or None: The integer, or None when the user backs out.
     """
-    value = ask_float(prompt, minimum, maximum)
-    return None if value is None else int(value)
+    while True:
+        value = ask_float(prompt, minimum, maximum)
+        if value is None:
+            return None
+        if value != int(value):
+            print("  x Please enter a whole number.")
+            continue
+        return int(value)
 
 def print_table(df, title=None):
     """
