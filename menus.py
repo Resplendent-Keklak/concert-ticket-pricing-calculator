@@ -54,6 +54,27 @@ def _is_appropriate(title):
             return False
     return True
 
+def _is_safe_name(name, directory):
+    """Reject names containing path separators or escaping the directory.
+
+    Args:
+        name (str): Proposed file name.
+        directory (Directory): The user's directory.
+
+    Returns:
+        bool: True when the name resolves to a plain file inside it.
+    """
+    if ("/" in name or "\\" in name or name in ("", ".", "..")
+            or name.startswith(".")):
+        print("  x A file name cannot contain '/' or '\\', and cannot be "
+              "hidden or '.'/'..'.")
+        return False
+    target = (directory.path / name).resolve()
+    if target.parent != directory.path.resolve():
+        print("  x That name would save outside your user directory.")
+        return False
+    return True
+
 # ---------------------------------------------------------------------------
 # Account menus
 # ---------------------------------------------------------------------------
@@ -862,9 +883,13 @@ def set_section_price_menu(directory, event=None, venue=None):
         recommended = pricing.section_base_price(
             venue, section, event, world["cash_flow_doc"])
         pc_fee, inter, assess, markup = _fee_context(world, event)
-        discount = helpers.ask_float("Discount rate (0 to 1, Enter=0): ")
+        discount = helpers.ask_float(
+            "Discount rate (0 to 1, q to cancel): ",
+            minimum=0.0, maximum=1.0)
+        if discount is None:
+            return
         price = pricing.seat_price(recommended, pc_fee, inter, assess,
-                                   markup, discount or 0.0)
+                                   markup, discount)
         if pricing.assign_section_price(seat_doc, venue, section.name, price):
             print(f"  Section {section.name} priced at ${price:,.2f} per "
                   "seat (saved).")
