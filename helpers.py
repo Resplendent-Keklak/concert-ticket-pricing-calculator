@@ -82,10 +82,16 @@ def ask_float(prompt, minimum=None, maximum=None):
         answer = ask(prompt)
         if answer.lower() == "q":
             return None
-        try:
-            value = float(answer.replace("$", "").replace(",", ""))
+       try:
+            cleaned = (answer.replace("$", "").replace(",", "")
+                       .replace("_", ""))
+            value = float(cleaned)
         except ValueError:
             print("  x Please enter a number (or q to go back).")
+            continue
+        if not math.isfinite(value):
+            print("  x The number must be finite (nan/inf are not "
+                  "allowed).")
             continue
         if minimum is not None and value < minimum:
             print(f"  x Value must be at least {minimum}.")
