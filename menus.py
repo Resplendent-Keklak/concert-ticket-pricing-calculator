@@ -7,7 +7,6 @@ rename, edit, conflict checks) live here, plus the pricing menus that
 drive :mod:`pricing` (set seat/section prices and the four negotiation
 flavors).  Each menu returns to the one that called it on ``q``.
 """
-
 import random, re, shutil, auth, helpers, pricing, session
 import pandas as pd
 from checks import run_all_checks
