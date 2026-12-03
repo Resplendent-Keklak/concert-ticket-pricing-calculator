@@ -811,8 +811,11 @@ def set_seat_price_menu(directory, event=None, venue=None):
                   f"{markup:.4f}) * (1 - discount)")
             print(f"             = ${computed:,.2f} at discount 0")
         elif choice == "f":
-            discount = helpers.ask_float("Discount rate (0 to 1, Enter=0): ")
-            discount = discount or 0.0
+            discount = helpers.ask_float(
+                "Discount rate (0 to 1, q to cancel): ",
+                minimum=0.0, maximum=1.0)
+            if discount is None:
+                return
             price = pricing.seat_price(recommended, pc_fee, inter, assess,
                                        markup, discount)
             if pricing.assign_seat_price(seat_doc, seat, price):
