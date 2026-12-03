@@ -96,7 +96,6 @@ def _locked(row):
     reason = str(row.get("why_locked_out", "") or "")
     return reason != "" and str(row["username"]) != "admin"
 
-
 def reset_password(sheet, username):
     """
     Verify the user's email, then set and save a new password.
@@ -121,7 +120,6 @@ def reset_password(sheet, username):
         return False
     return set_new_password(sheet, username)
 
-
 def set_new_password(sheet, username):
     """
     Prompt for a policy-valid, confirmed new password and save it.
@@ -142,7 +140,6 @@ def set_new_password(sheet, username):
         second = ask("Confirm the new password exactly: ")
         if Credential.passwords_match(first, second):
             return sheet.set_password(username, first)
-
 
 def _password_phase(username, sheet, gave_username):
     """
@@ -239,7 +236,6 @@ def sign_up(sheet):
         return True
     print("  x The account could not be saved.")
     return False
-
 
 def log_in(credentials_sheet):
     """
