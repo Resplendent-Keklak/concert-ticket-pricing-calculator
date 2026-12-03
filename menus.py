@@ -632,7 +632,7 @@ def edit_specific_document_menu(directory, document, sheet):
             return
         if choice == "c":
             column = helpers.ask(
-                f"Column name or number (0-{len(document.columns) - 1}): ")
+                f"Column name or number (0-{len(document.columns) - 1}): ") # f-string with set math that 
             row = helpers.ask_int("Row number: ", 0, max(len(document) - 1, 0))
             if row is None:
                 continue
@@ -641,8 +641,14 @@ def edit_specific_document_menu(directory, document, sheet):
                 current = document.get_value(row, column_arg)
             except Exception:
                 continue # repeats the question if the suggested change in value is wrong
-            value = helpers.ask(f"New value (currently {current!r}): ")
-            if document.set_value(row, column_arg, value):
+            value = helpers.ask(f"New value (currently {current!r}, "
+                                "q to cancel): ")
+            if value.lower() == "q":
+                continue
+            ok, coerced = document.validate_cell(column_arg, value)
+            if not ok:
+                continue
+            if document.set_value(row, column_arg, coerced):
                 if document.save():
                     print("  Value updated and document saved.")
                     helpers.guest_reminder("edited a document")
