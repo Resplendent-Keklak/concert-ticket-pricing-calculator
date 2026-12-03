@@ -8,7 +8,6 @@ rows, read values, write values, and check itself for internal errors.
 Subclasses pin down the expected columns for each spreadsheet the program
 understands (credentials sheet, seat sheet, event schedule, ...).
 """
-
 import os
 from pathlib import Path
 
@@ -132,6 +131,17 @@ class Document(pd.DataFrame):
                 return pd.DataFrame({"line": text}) if text \
                     else pd.DataFrame()
         except pd.errors.EmptyDataError:
+            return pd.DataFrame()
+        except (UnicodeDecodeError, OSError, ValueError,
+                zipfile.BadZipFile) as error:
+            # The four real-world ways a misnamed/binary file explodes
+            # during load: UnicodeDecodeError (binary named .csv/.txt),
+            # OSError (permissions vanished mid-read), ValueError and
+            # BadZipFile (openpyxl on a fake .xlsx). Catching them here
+            # turns a fatal traceback into a warned-but-empty document;
+            # main's loop keeps running and the user can delete the file.
+            print(f"  x Could not read {resolved} as {file_type}: {error} "
+                  "— loaded it as empty. Check the file's real format.")
             return pd.DataFrame()
         return pd.DataFrame()
 
@@ -288,6 +298,18 @@ class Document(pd.DataFrame):
                 print(f"The {self.__class__.__name__} document has an "
                       f"unreadable file type: {self.file_type}")
             return False
+        dupes = sorted({c for c in self.columns if list(self.columns).count(c) > 1})
+        # Set comprehension collects each header appearing more than once;
+        # sorted() only for stable message order. Duplicate columns poison
+        # everything downstream — self.loc[idx, "fame"] with two "fame"
+        # columns returns a DataFrame instead of a scalar, so set_value and
+        # check would crash or check the wrong column. Failing the document
+        # here surfaces the problem as data rather than as a traceback later.
+        if dupes:
+            if verbose:
+                print(f"The {self.__class__.__name__} document has "
+                      f"duplicate columns: {', '.join(dupes)}")
+    return False
         missing = [c for c in self.EXPECTED_COLUMNS if c not in self.columns] # list comprehension because it is easier to do it than not do it in this case
         if missing:
             if verbose:
@@ -355,6 +377,45 @@ class Document(pd.DataFrame):
                 return False
         return True
 
+    def validate_cell(self, column, value):
+        """Check a proposed cell value against the column's expected dtype.
+    
+        Args:
+            column (int or str): Column position or name.
+            value (str): Proposed raw value.
+    
+        Returns:
+            tuple: ``(ok, coerced)`` — on failure ok is False and coerced is
+            None; columns without a declared dtype accept anything.
+        """
+        if isinstance(column, int):
+            column = self.columns[column]
+        dtype = type(self).EXPECTED_COLUMNS.get(column)
+        if dtype is None or value == "":
+            return True, value
+        try:
+            if dtype == "int":
+                if float(value) != int(value):
+                    raise ValueError
+                return True, int(value)
+            if dtype == "float":
+                number = float(value)
+                if not math.isfinite(number):
+                    raise ValueError
+                return True, number
+            if dtype == "bool":
+                text = value.strip().lower()
+                if text not in ("true", "false"):
+                    raise ValueError
+                return True, text == "true"
+            if dtype == "datetime":
+                pd.to_datetime(value, format="%Y-%m-%d %H:%M")
+                return True, value
+        except (ValueError, TypeError):
+            print(f"  x {value!r} is not a valid {dtype} for column "
+                  f"'{column}'; try again.")
+            return False, None
+        return True, value
 
 class CredentialsSheet(Document):
     """The program-wide sheet of every registered account."""
@@ -668,7 +729,6 @@ class VenueDescription(Document):
                 ok = False
         return ok
 
-
 class SeatSheet(Document):
     """Individual seats with section, row, column, and aisle access."""
     EXPECTED_COLUMNS = {
@@ -834,7 +894,6 @@ def build_seat_id(section, row, column, aisle_access):
     suffix = "A" if str(aisle_access).strip().lower() in ("true", "1") else ""
     return f"{section}-{row}{column}{suffix}"
 
-
 #: Subclass chosen when a file's name matches one of these keys.
 _DOCUMENT_BY_KEYWORD = [
     (("credential",), CredentialsSheet),
@@ -872,7 +931,6 @@ def classify(name):
         if all(k in lowered for k in keywords):
             return labels[cls]
     return "Other"
-
 
 def make_document(path, absolute=True):
     """

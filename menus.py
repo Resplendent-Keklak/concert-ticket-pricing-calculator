@@ -7,7 +7,6 @@ rename, edit, conflict checks) live here, plus the pricing menus that
 drive :mod:`pricing` (set seat/section prices and the four negotiation
 flavors).  Each menu returns to the one that called it on ``q``.
 """
-
 import random, re, shutil, auth, helpers, pricing, session
 import pandas as pd
 from checks import run_all_checks
@@ -53,6 +52,27 @@ def _is_appropriate(title):
             print(f'  x The title "{title}" matches an offensive term; '
                   "choose another.")
             return False
+    return True
+
+def _is_safe_name(name, directory):
+    """Reject names containing path separators or escaping the directory.
+
+    Args:
+        name (str): Proposed file name.
+        directory (Directory): The user's directory.
+
+    Returns:
+        bool: True when the name resolves to a plain file inside it.
+    """
+    if ("/" in name or "\\" in name or name in ("", ".", "..")
+            or name.startswith(".")):
+        print("  x A file name cannot contain '/' or '\\', and cannot be "
+              "hidden or '.'/'..'.")
+        return False
+    target = (directory.path / name).resolve()
+    if target.parent != directory.path.resolve():
+        print("  x That name would save outside your user directory.")
+        return False
     return True
 
 # ---------------------------------------------------------------------------
@@ -487,6 +507,19 @@ def upload_document_menu(directory):
         source = helpers.ask("Paste the location of your file: ")
         if source.lower() == "q":
             return
+        suffix = Path(source.strip("'\"").replace("\\", "/")).suffix.lower()
+        # Take just the extension (".csv"), lowercased, after the same
+        # quote/backslash normalization the copy uses — so the gate and
+        # the actual copy agree on which file they're talking about.
+        if suffix not in READABLE_TYPES:
+            # Refuse BEFORE copying: the design doc's file-type promise
+            # is .txt/.csv/.tsv/.md/.xlsx; an .exe renamed .txt stops at
+            # the door instead of entering the user directory at all.
+            print(f"  x Unsupported file type {suffix!r}; the program "
+                  f"reads {', '.join(READABLE_TYPES)}.")
+            if attempt == 2:
+                return  # mirrors the two-try budget for copy failures
+            continue    # re-prompt for a better path
         try:
             origin = source.strip("'\"")
             shutil.copy(origin, directory.path / origin.split("/")[-1])
@@ -632,7 +665,7 @@ def edit_specific_document_menu(directory, document, sheet):
             return
         if choice == "c":
             column = helpers.ask(
-                f"Column name or number (0-{len(document.columns) - 1}): ")
+                f"Column name or number (0-{len(document.columns) - 1}): ") # f-string with set math that 
             row = helpers.ask_int("Row number: ", 0, max(len(document) - 1, 0))
             if row is None:
                 continue
@@ -640,9 +673,15 @@ def edit_specific_document_menu(directory, document, sheet):
                 column_arg = int(column) if column.isdigit() else column
                 current = document.get_value(row, column_arg)
             except Exception:
+                continue # repeats the question if the suggested change in value is wrong
+            value = helpers.ask(f"New value (currently {current!r}, "
+                                "q to cancel): ")
+            if value.lower() == "q":
                 continue
-            value = helpers.ask(f"New value (currently {current!r}): ")
-            if document.set_value(row, column_arg, value):
+            ok, coerced = document.validate_cell(column_arg, value)
+            if not ok:
+                continue
+            if document.set_value(row, column_arg, coerced):
                 if document.save():
                     print("  Value updated and document saved.")
                     helpers.guest_reminder("edited a document")
@@ -806,8 +845,11 @@ def set_seat_price_menu(directory, event=None, venue=None):
                   f"{markup:.4f}) * (1 - discount)")
             print(f"             = ${computed:,.2f} at discount 0")
         elif choice == "f":
-            discount = helpers.ask_float("Discount rate (0 to 1, Enter=0): ")
-            discount = discount or 0.0
+            discount = helpers.ask_float(
+                "Discount rate (0 to 1, q to cancel): ",
+                minimum=0.0, maximum=1.0)
+            if discount is None:
+                return
             price = pricing.seat_price(recommended, pc_fee, inter, assess,
                                        markup, discount)
             if pricing.assign_seat_price(seat_doc, seat, price):
@@ -854,9 +896,13 @@ def set_section_price_menu(directory, event=None, venue=None):
         recommended = pricing.section_base_price(
             venue, section, event, world["cash_flow_doc"])
         pc_fee, inter, assess, markup = _fee_context(world, event)
-        discount = helpers.ask_float("Discount rate (0 to 1, Enter=0): ")
+        discount = helpers.ask_float(
+            "Discount rate (0 to 1, q to cancel): ",
+            minimum=0.0, maximum=1.0)
+        if discount is None:
+            return
         price = pricing.seat_price(recommended, pc_fee, inter, assess,
-                                   markup, discount or 0.0)
+                                   markup, discount)
         if pricing.assign_section_price(seat_doc, venue, section.name, price):
             print(f"  Section {section.name} priced at ${price:,.2f} per "
                   "seat (saved).")
