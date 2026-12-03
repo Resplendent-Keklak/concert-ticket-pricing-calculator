@@ -507,6 +507,19 @@ def upload_document_menu(directory):
         source = helpers.ask("Paste the location of your file: ")
         if source.lower() == "q":
             return
+        suffix = Path(source.strip("'\"").replace("\\", "/")).suffix.lower()
+        # Take just the extension (".csv"), lowercased, after the same
+        # quote/backslash normalization the copy uses — so the gate and
+        # the actual copy agree on which file they're talking about.
+        if suffix not in READABLE_TYPES:
+            # Refuse BEFORE copying: the design doc's file-type promise
+            # is .txt/.csv/.tsv/.md/.xlsx; an .exe renamed .txt stops at
+            # the door instead of entering the user directory at all.
+            print(f"  x Unsupported file type {suffix!r}; the program "
+                  f"reads {', '.join(READABLE_TYPES)}.")
+            if attempt == 2:
+                return  # mirrors the two-try budget for copy failures
+            continue    # re-prompt for a better path
         try:
             origin = source.strip("'\"")
             shutil.copy(origin, directory.path / origin.split("/")[-1])
